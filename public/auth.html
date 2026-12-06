@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrackLend — Sign in</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --border: #2a2d3a;
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --text: #e2e4f0;
+      --muted: #6b7280;
+      --danger: #ef4444;
+      --input-bg: #12141e;
+      --radius: 12px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px 36px;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .logo {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .logo h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--accent-hover);
+    }
+    .logo p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+      gap: 0;
+    }
+    .tab {
+      flex: 1;
+      padding: 10px;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: color .15s, border-color .15s;
+      user-select: none;
+    }
+    .tab.active {
+      color: var(--accent-hover);
+      border-bottom-color: var(--accent);
+    }
+
+    .form { display: flex; flex-direction: column; gap: 16px; }
+    .hidden { display: none !important; }
+
+    label { font-size: 0.82rem; color: var(--muted); display: block; margin-bottom: 5px; }
+
+    input {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 13px;
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color .15s;
+    }
+    input:focus { border-color: var(--accent); }
+    input::placeholder { color: var(--muted); }
+
+    .rate-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    button[type="submit"] {
+      margin-top: 4px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 11px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .15s;
+    }
+    button[type="submit"]:hover { background: var(--accent-hover); }
+    button[type="submit"]:disabled { opacity: .5; cursor: not-allowed; }
+
+    .error {
+      background: rgba(239,68,68,.1);
+      border: 1px solid rgba(239,68,68,.3);
+      border-radius: 8px;
+      padding: 10px 13px;
+      font-size: 0.85rem;
+      color: var(--danger);
+      display: none;
+    }
+    .error.show { display: block; }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">
+      <h1>TrackLend</h1>
+      <p>Personal loan tracker</p>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active" data-tab="login">Sign in</div>
+      <div class="tab" data-tab="signup">Create account</div>
+    </div>
+
+    <div id="errorBox" class="error"></div>
+
+    <!-- LOGIN -->
+    <form id="loginForm" class="form" autocomplete="on">
+      <div>
+        <label for="loginEmail">Email address</label>
+        <input id="loginEmail" type="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+      </div>
+      <div>
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" name="password" placeholder="••••••••" autocomplete="current-password" required />
+      </div>
+      <button type="submit" id="loginBtn">Sign in</button>
+    </form>
+
+    <!-- SIGNUP -->
+    <form id="signupForm" class="form hidden" autocomplete="on">
+      <div>
+        <label for="signupEmail">Email address</label>
+        <input id="signupEmail" type="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+      </div>
+      <div>
+        <label for="signupPassword">Password <span style="color:var(--muted);font-size:.77rem">(min 8 chars)</span></label>
+        <input id="signupPassword" type="password" name="new-password" placeholder="Choose a strong password" autocomplete="new-password" required minlength="8" />
+      </div>
+      <div>
+        <label for="signupBusiness">Business / trading name <span style="color:var(--muted);font-size:.77rem">(optional)</span></label>
+        <input id="signupBusiness" type="text" name="businessName" placeholder="e.g. Morne's Loans" />
+      </div>
+      <div>
+        <label for="signupRate">Default interest rate (%)</label>
+        <input id="signupRate" type="number" name="defaultInterestRate" placeholder="40" min="0" max="1000" step="0.1" value="40" required />
+        <p class="rate-hint">This is the rate pre-filled when you create a new loan. You can change it any time in Settings.</p>
+      </div>
+      <button type="submit" id="signupBtn">Create account</button>
+    </form>
+
+    <p class="footer-note">Your data is private to your account only.</p>
+  </div>
+
+  <script>
+    // Tab switching
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const which = tab.dataset.tab;
+        document.getElementById('loginForm').classList.toggle('hidden', which !== 'login');
+        document.getElementById('signupForm').classList.toggle('hidden', which !== 'signup');
+        document.getElementById('errorBox').classList.remove('show');
+      });
+    });
+
+    function showError(msg) {
+      const box = document.getElementById('errorBox');
+      box.textContent = msg;
+      box.classList.add('show');
+    }
+
+    function saveAndRedirect(token) {
+      localStorage.setItem('tl_token', token);
+      // Redirect to the main app
+      window.location.href = '/';
+    }
+
+    // Login
+    document.getElementById('loginForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      document.getElementById('errorBox').classList.remove('show');
+      const btn = document.getElementById('loginBtn');
+      btn.disabled = true; btn.textContent = 'Signing in…';
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: document.getElementById('loginEmail').value.trim(),
+            password: document.getElementById('loginPassword').value
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Login failed.');
+        saveAndRedirect(data.token);
+      } catch (err) {
+        showError(err.message);
+        btn.disabled = false; btn.textContent = 'Sign in';
+      }
+    });
+
+    // Signup
+    document.getElementById('signupForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      document.getElementById('errorBox').classList.remove('show');
+      const btn = document.getElementById('signupBtn');
+      btn.disabled = true; btn.textContent = 'Creating account…';
+      try {
+        const res = await fetch('/api/auth/signup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: document.getElementById('signupEmail').value.trim(),
+            password: document.getElementById('signupPassword').value,
+            businessName: document.getElementById('signupBusiness').value.trim(),
+            defaultInterestRate: Number(document.getElementById('signupRate').value) || 40
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Signup failed.');
+        saveAndRedirect(data.token);
+      } catch (err) {
+        showError(err.message);
+        btn.disabled = false; btn.textContent = 'Create account';
+      }
+    });
+  </script>
+</body>
+</html>
